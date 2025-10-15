@@ -273,6 +273,17 @@ orcl.__unified_pga_pool_size=0
 *.undo_tablespace='UNDOTBS1'
 [oracle@localhost dbs]$ 
 
+SQL> show parameter control_file;
+
+NAME				     TYPE	 VALUE
+------------------------------------ ----------- ------------------------------
+control_file_record_keep_time	     integer	 7
+control_files			     string	 /u01/app/oracle/oradata/ORCL/c
+						 ontrol01.ctl, /u01/app/oracle/
+						 fast_recovery_area/ORCL/contro
+						 l02.ctl
+
+
 
 
 
