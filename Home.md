@@ -142,4 +142,51 @@ Oldest online log sequence     5
 Next log sequence to archive   7
 Current log sequence	       7
 
+SQL> --to check archive log list;
+SQL> --to check archive mode
+SQL> archive log list;
+Database log mode	       Archive Mode
+Automatic archival	       Enabled
+Archive destination	       USE_DB_RECOVERY_FILE_DEST
+Oldest online log sequence     5
+Next log sequence to archive   7
+Current log sequence	       7
+SQL> --destination of archive file
+SQL> show parameter reco;
+
+NAME				     TYPE	 VALUE
+------------------------------------ ----------- ------------------------------
+control_file_record_keep_time	     integer	 7
+db_recovery_file_dest		     string	 /u01/app/oracle/fast_recovery_
+						 area
+db_recovery_file_dest_size	     big integer 8256M
+db_unrecoverable_scn_tracking	     boolean	 TRUE
+recovery_parallelism		     integer	 0
+remote_recovery_file_dest	     string
+SQL>   cd /u01/app/oracle/fast_recovery_area;
+[oracle@localhost ~]$ cd /u01/app/oracle/fast_recovery_area;
+[oracle@localhost fast_recovery_area]$ ll
+total 0
+drwxr-x---. 4 oracle oinstall 62 Sep 22 12:04 ORCL
+[oracle@localhost fast_recovery_area]$ cd ORCL/
+[oracle@localhost ORCL]$ LL
+bash: LL: command not found...
+[oracle@localhost ORCL]$ ll
+total 10352
+drwxr-x---. 5 oracle oinstall       60 Oct 15 08:11 archivelog
+-rw-r-----. 1 oracle oinstall 10600448 Oct 15 23:16 control02.ctl
+drwxr-x---. 2 oracle oinstall        6 Sep 22 12:04 onlinelog
+[oracle@localhost ORCL]$ pwd
+/u01/app/oracle/fast_recovery_area/ORCL
+[oracle@localhost ORCL]$ cd archivelog
+[oracle@localhost archivelog]$ ll
+total 0
+drwxr-x---. 2 oracle oinstall  6 Sep 22 11:59 2025_09_22
+drwxr-x---. 2 oracle oinstall  6 Oct 13 22:06 2025_10_13
+drwxr-x---. 2 oracle oinstall 68 Oct 15 22:57 2025_10_15
+[oracle@localhost archivelog]$ cd 2025_10_15
+[oracle@localhost 2025_10_15]$ cd 2025_10_13
+bash: cd: 2025_10_13: No such file or directory
+[oracle@localhost 2025_10_15]$ 
+
 
