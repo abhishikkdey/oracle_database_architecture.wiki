@@ -282,6 +282,20 @@ control_files			     string	 /u01/app/oracle/oradata/ORCL/c
 						 ontrol01.ctl, /u01/app/oracle/
 						 fast_recovery_area/ORCL/contro
 						 l02.ctl
+SQL> show parameter processes;
+
+NAME				     TYPE	 VALUE
+------------------------------------ ----------- ------------------------------
+aq_tm_processes 		     integer	 1
+db_writer_processes		     integer	 1
+gcs_server_processes		     integer	 0
+global_txn_processes		     integer	 1
+job_queue_processes		     integer	 20
+log_archive_max_processes	     integer	 4
+processes			     integer	 350
+SQL> alter system set processes=300 scope=spfile;
+
+
 
 
 
