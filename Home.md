@@ -228,6 +228,52 @@ SQL>
 SQL> create pfile from spfile;
 
 File created.
+[oracle@localhost dbs]$ ls -ltr
+total 28
+-rwxrwxr-x. 1 oracle oinstall 3079 May 14  2015 init.ora
+-rw-rw----. 1 oracle oinstall 1544 Sep 22 11:56 hc_prod.dat
+-rw-r-----. 1 oracle oinstall   24 Sep 22 11:59 lkORCL
+-rw-r-----. 1 oracle oinstall 2048 Sep 22 12:04 orapworcl
+-rw-rw----. 1 oracle oinstall 1544 Oct 15 22:14 hc_orcl.dat
+-rw-r-----. 1 oracle oinstall 3584 Oct 15 22:16 spfileorcl.ora
+-rw-r--r--. 1 oracle oinstall 1094 Oct 15 23:51 initorcl.ora
+[oracle@localhost dbs]$ 
+
+[oracle@localhost dbs]$ cat initorcl.ora
+orcl.__data_transfer_cache_size=0
+orcl.__db_cache_size=318767104
+orcl.__inmemory_ext_roarea=0
+orcl.__inmemory_ext_rwarea=0
+orcl.__java_pool_size=16777216
+orcl.__large_pool_size=16777216
+orcl.__oracle_base='/u01/app/oracle'#ORACLE_BASE set from environment
+orcl.__pga_aggregate_target=503316480
+orcl.__sga_target=671088640
+orcl.__shared_io_pool_size=33554432
+orcl.__shared_pool_size=268435456
+orcl.__streams_pool_size=0
+orcl.__unified_pga_pool_size=0
+*.audit_file_dest='/u01/app/oracle/admin/orcl/adump'
+*.audit_trail='db'
+*.compatible='19.0.0'
+*.control_files='/u01/app/oracle/oradata/ORCL/control01.ctl','/u01/app/oracle/fast_recovery_area/ORCL/control02.ctl'
+*.db_block_size=8192
+*.db_name='orcl'
+*.db_recovery_file_dest='/u01/app/oracle/fast_recovery_area'
+*.db_recovery_file_dest_size=8256m
+*.diagnostic_dest='/u01/app/oracle'
+*.dispatchers='(PROTOCOL=TCP) (SERVICE=orclXDB)'
+*.log_archive_format='%t_%s_%r.dbf'
+*.memory_target=1106m
+*.nls_language='AMERICAN'
+*.nls_territory='AMERICA'
+*.open_cursors=300
+*.processes=350
+*.remote_login_passwordfile='EXCLUSIVE'
+*.undo_tablespace='UNDOTBS1'
+[oracle@localhost dbs]$ 
+
+
 
 
 
