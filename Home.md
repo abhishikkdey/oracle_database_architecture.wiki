@@ -58,3 +58,79 @@ oracle    3613     1  0 22:14 ?        00:00:00 ora_smco_orcl
 oracle    3615     1  0 22:14 ?        00:00:00 ora_reco_orcl
 oracle    3617     1  0 22:14 ?        00:00:00 ora_w000_orcl
 
+SQL> --checkpoint to view
+SQL> select checkpoint_change# from v$database;
+
+CHECKPOINT_CHANGE#
+------------------
+	   2155931
+SQL> desc v$datafile_header
+ Name					   Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ FILE#						    NUMBER
+ STATUS 					    VARCHAR2(7)
+ ERROR						    VARCHAR2(18)
+ FORMAT 					    NUMBER
+ RECOVER					    VARCHAR2(3)
+ FUZZY						    VARCHAR2(3)
+ CREATION_CHANGE#				    NUMBER
+ CREATION_TIME					    DATE
+ TABLESPACE_NAME				    VARCHAR2(30)
+ TS#						    NUMBER
+ RFILE# 					    NUMBER
+ RESETLOGS_CHANGE#				    NUMBER
+ RESETLOGS_TIME 				    DATE
+ CHECKPOINT_CHANGE#				    NUMBER
+ CHECKPOINT_TIME				    DATE
+ CHECKPOINT_COUNT				    NUMBER
+ BYTES						    NUMBER
+ BLOCKS 					    NUMBER
+ NAME						    VARCHAR2(513)
+ SPACE_HEADER					    VARCHAR2(40)
+ LAST_DEALLOC_CHANGE#				    VARCHAR2(20)
+ UNDO_OPT_CURRENT_CHANGE#			    VARCHAR2(40)
+ CON_ID 					    NUMBER
+ IS_SPARSE					    VARCHAR2(3)
+ ENCRYPTED					    VARCHAR2(3)
+
+SQL> alter system checkpoint;
+
+System altered.
+
+SQL> selet * from v$log;
+SP2-0734: unknown command beginning "selet * fr..." - rest of line ignored.
+SQL> select * from v$log;
+
+    GROUP#    THREAD#  SEQUENCE#      BYTES  BLOCKSIZE	  MEMBERS ARC
+---------- ---------- ---------- ---------- ---------- ---------- ---
+STATUS		 FIRST_CHANGE# FIRST_TIM NEXT_CHANGE# NEXT_TIME     CON_ID
+---------------- ------------- --------- ------------ --------- ----------
+	 1	    1	       4  209715200	   512		1 YES
+INACTIVE	       1969539 22-SEP-25      2012640 22-SEP-25 	 0
+
+	 2	    1	       5  209715200	   512		1 YES
+INACTIVE	       2012640 22-SEP-25      2145474 15-OCT-25 	 0
+
+	 3	    1	       6  209715200	   512		1 NO
+CURRENT 	       2145474 15-OCT-25   1.8447E+19			 0
+
+
+SQL> alter system switch logfile;
+
+System altered.
+
+SQL> select * from v$log;
+
+    GROUP#    THREAD#  SEQUENCE#      BYTES  BLOCKSIZE	  MEMBERS ARC
+---------- ---------- ---------- ---------- ---------- ---------- ---
+STATUS		 FIRST_CHANGE# FIRST_TIM NEXT_CHANGE# NEXT_TIME     CON_ID
+---------------- ------------- --------- ------------ --------- ----------
+	 1	    1	       7  209715200	   512		1 NO
+CURRENT 	       2204186 15-OCT-25   1.8447E+19			 0
+
+	 2	    1	       5  209715200	   512		1 YES
+INACTIVE	       2012640 22-SEP-25      2145474 15-OCT-25 	 0
+
+	 3	    1	       6  209715200	   512		1 YES
+INACTIVE	       2145474 15-OCT-25      2204186 15-OCT-25 	 0
+
