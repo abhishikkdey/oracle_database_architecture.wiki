@@ -32,7 +32,9 @@ SQL> grant select on scott.emp to abhishikkdey
   2  ;
 
 Grant succeeded.
-command to check bg process start.
+
+
+--command to check bg process start.
 [oracle@localhost ~]$ ps -ef|grep orcl
 oracle    3568     1  0 22:13 ?        00:00:00 ora_pmon_orcl
 oracle    3570     1  0 22:13 ?        00:00:00 ora_clmn_orcl
