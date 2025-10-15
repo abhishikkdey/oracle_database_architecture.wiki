@@ -134,3 +134,12 @@ INACTIVE	       2012640 22-SEP-25      2145474 15-OCT-25 	 0
 	 3	    1	       6  209715200	   512		1 YES
 INACTIVE	       2145474 15-OCT-25      2204186 15-OCT-25 	 0
 
+SQL> archive log list;
+Database log mode	       Archive Mode
+Automatic archival	       Enabled
+Archive destination	       USE_DB_RECOVERY_FILE_DEST
+Oldest online log sequence     5
+Next log sequence to archive   7
+Current log sequence	       7
+
+
