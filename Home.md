@@ -16,6 +16,14 @@ Fixed Size		    8895824 bytes
 Variable Size		  704643072 bytes
 Database Buffers	  452984832 bytes
 Redo Buffers		    7880704 bytes
+SQL> show parameter spfile;
+
+NAME				     TYPE	 VALUE
+------------------------------------ ----------- ------------------------------
+spfile				     string	 /u01/app/oracle/product/19.0.0
+						 /dbhome_1/dbs/spfileorcl.ora
+SQL> 
+
 Database mounted.
 Database opened.
 SQL> create user abhishikkdey identified by abhishikkdey
@@ -188,5 +196,39 @@ drwxr-x---. 2 oracle oinstall 68 Oct 15 22:57 2025_10_15
 [oracle@localhost 2025_10_15]$ cd 2025_10_13
 bash: cd: 2025_10_13: No such file or directory
 [oracle@localhost 2025_10_15]$ 
+SQL> show parameter spfile;
+
+NAME				     TYPE	 VALUE
+------------------------------------ ----------- ------------------------------
+spfile				     string	 /u01/app/oracle/product/19.0.0
+						 /dbhome_1/dbs/spfileorcl.ora
+SQL> 
+[oracle@localhost 2025_10_15]$ cd /u01/app/oracle/product/19.0.0/dbhome_1/dbs
+[oracle@localhost dbs]$ ll
+total 28
+-rw-rw----. 1 oracle oinstall 1544 Oct 15 22:14 hc_orcl.dat
+-rw-rw----. 1 oracle oinstall 1544 Sep 22 11:56 hc_prod.dat
+-rwxrwxr-x. 1 oracle oinstall 3079 May 14  2015 init.ora
+-rw-r--r--. 1 oracle oinstall 1094 Oct 15 09:06 initorcl.ora
+-rw-r-----. 1 oracle oinstall   24 Sep 22 11:59 lkORCL
+-rw-r-----. 1 oracle oinstall 2048 Sep 22 12:04 orapworcl
+-rw-r-----. 1 oracle oinstall 3584 Oct 15 22:16 spfileorcl.ora
+SQL> show parameter sga;
+
+NAME				     TYPE	 VALUE
+------------------------------------ ----------- ------------------------------
+allow_group_access_to_sga	     boolean	 FALSE
+lock_sga			     boolean	 FALSE
+pre_page_sga			     boolean	 TRUE
+sga_max_size			     big integer 1120M
+sga_min_size			     big integer 0
+sga_target			     big integer 0
+unified_audit_sga_queue_size	     integer	 1048576
+SQL> 
+SQL> create pfile from spfile;
+
+File created.
+
+
 
 
