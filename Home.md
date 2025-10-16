@@ -358,6 +358,13 @@ SQL> desc dba_data_files
  ONLINE_STATUS					    VARCHAR2(7)
  LOST_WRITE_PROTECT				    VARCHAR2(7)
 
+select FILE_ID, FILE_NAME, TABLESPACE_NAME from dba_data_files;
+FILE_ID FILE_NAME							TABLESPACE_NAME
+---------- ------------------------------------------------------------ ------------------------------
+	 1 /u01/app/oracle/oradata/ORCL/system01.dbf			SYSTEM
+	 3 /u01/app/oracle/oradata/ORCL/sysaux01.dbf			SYSAUX
+	 7 /u01/app/oracle/oradata/ORCL/users01.dbf			USERS
+	 4 /u01/app/oracle/oradata/ORCL/undotbs01.dbf			UNDOTBS1
 
 
 
