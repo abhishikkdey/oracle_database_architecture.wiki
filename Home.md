@@ -294,6 +294,50 @@ job_queue_processes		     integer	 20
 log_archive_max_processes	     integer	 4
 processes			     integer	 350
 SQL> alter system set processes=300 scope=spfile;
+desc v$parameter
+ Name					   Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ NUM						    NUMBER
+ NAME						    VARCHAR2(80)
+ TYPE						    NUMBER
+ VALUE						    VARCHAR2(4000)
+ DISPLAY_VALUE					    VARCHAR2(4000)
+ DEFAULT_VALUE					    VARCHAR2(255)
+ ISDEFAULT					    VARCHAR2(9)
+ ISSES_MODIFIABLE				    VARCHAR2(5)
+ ISSYS_MODIFIABLE				    VARCHAR2(9)
+ ISPDB_MODIFIABLE				    VARCHAR2(5)
+ ISINSTANCE_MODIFIABLE				    VARCHAR2(5)
+ ISMODIFIED					    VARCHAR2(10)
+ ISADJUSTED					    VARCHAR2(5)
+ ISDEPRECATED					    VARCHAR2(5)
+ ISBASIC					    VARCHAR2(5)
+ DESCRIPTION					    VARCHAR2(255)
+ UPDATE_COMMENT 				    VARCHAR2(255)
+ HASH						    NUMBER
+ CON_ID 					    NUMBER
+
+select name, ISSYS_MODIFIABLE,ISSES_MODIFIABLE from v$parameter;
+NAME			       ISSYS_MOD ISSES
+------------------------------ --------- -----
+lock_name_space 	       FALSE	 FALSE
+processes		       FALSE	 FALSE
+sessions		       IMMEDIATE FALSE
+timed_statistics	       IMMEDIATE TRUE
+timed_os_statistics	       IMMEDIATE TRUE
+resource_limit		       IMMEDIATE FALSE
+license_max_sessions	       IMMEDIATE FALSE
+license_sessions_warning       IMMEDIATE FALSE
+long_module_action	       IMMEDIATE FALSE
+standby_db_preserve_states     FALSE	 FALSE
+instance_abort_delay_time      IMMEDIATE FALSE
+
+NAME			       ISSYS_MOD ISSES
+------------------------------ --------- -----
+cpu_count		       IMMEDIATE FALSE
+cpu_min_count		       IMMEDIATE FALSE
+instance_groups 	       FALSE	 FALSE
+event			       FALSE	 FALSE
 
 
 
