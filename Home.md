@@ -437,7 +437,9 @@ ABHISHEK
 ##########
 /u01/app/oracle/oradata/ORCL/abhishek02.dbf
 ABHISHEK
+SQL> create bigfile tablespace abhishek_1 datafile'/u01/app/oracle/oradata/ORCL/abhishek_01.dbf' size 100m autoextend on;
 
+Tablespace created.
 
 
 
