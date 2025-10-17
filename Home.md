@@ -441,6 +441,19 @@ SQL> create bigfile tablespace abhishek_1 datafile'/u01/app/oracle/oradata/ORCL/
 
 Tablespace created.
 
+SQL> select tablespace_name, status, bigfile from dba_tablespaces;
+
+TABLESPACE_NAME      STATUS    BIG
+-------------------- --------- ---
+SYSTEM		     ONLINE    NO
+SYSAUX		     ONLINE    NO
+UNDOTBS1	     ONLINE    NO
+TEMP		     ONLINE    NO
+USERS		     ONLINE    NO
+ABHISHEK	     ONLINE    NO
+ABHISHEK_1	     ONLINE    YES
+
+
 
 
 
