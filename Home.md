@@ -430,6 +430,16 @@ SQL> alter tablespace abhishek add datafile'/u01/app/oracle/oradata/ORCL/abhishe
 
 Tablespace altered.
 
+##########
+/u01/app/oracle/oradata/ORCL/abhishek01.dbf
+ABHISHEK
+
+##########
+/u01/app/oracle/oradata/ORCL/abhishek02.dbf
+ABHISHEK
+
+
+
 
 
 
