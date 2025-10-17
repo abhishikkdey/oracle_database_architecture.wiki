@@ -421,6 +421,14 @@ SQL> desc dba_segments;
  INMEMORY_COMPRESSION													    VARCHAR2(17)
  CELLMEMORY														    VARCHAR2(24)
 
+to display datafiles- desc dba_data_files;
+SQL > select file_id, tablespace_name, file_name from dba_data_files;
+creation of tablespace
+SQL> create tablespace abhishek datafile'/u01/app/oracle/oradata/ORCL/abhishek01.dbf'size 50m autoextend on;
+Tablespace created.
+SQL> alter tablespace abhishek add datafile'/u01/app/oracle/oradata/ORCL/abhishek02.dbf'size 50m autoextend on;
+
+Tablespace altered.
 
 
 
