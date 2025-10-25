@@ -453,6 +453,34 @@ USERS		     ONLINE    NO
 ABHISHEK	     ONLINE    NO
 ABHISHEK_1	     ONLINE    YES
 
+SQL> show parameter undo;
+
+NAME				     TYPE	 VALUE
+------------------------------------ ----------- ------------------------------
+temp_undo_enabled		     boolean	 FALSE
+undo_management 		     string	 AUTO
+undo_retention			     integer	 900
+undo_tablespace 		     string	 UNDOTBS1
+SQL> alter system set undo_retention=1800;
+
+System altered.
+
+SQL> show parameter undo;
+
+NAME				     TYPE	 VALUE
+------------------------------------ ----------- ------------------------------
+temp_undo_enabled		     boolean	 FALSE
+undo_management 		     string	 AUTO
+undo_retention			     integer	 1800
+undo_tablespace 		     string	 UNDOTBS1
+SQL> alter system set undo_tablespace=UNDOTBS2 scope=both;
+alter system set undo_tablespace=UNDOTBS2 scope=both
+
+SQL> alter system set undo_tablespace=UNDOTBS2 scope=spfile;
+
+System altered.
+
+
 
 
 
