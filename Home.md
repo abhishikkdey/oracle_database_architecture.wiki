@@ -18,6 +18,16 @@ Database Buffers	  452984832 bytes
 Redo Buffers		    7880704 bytes
 SQL> show parameter spfile;
 
+SQL> show parameter control_files;
+
+NAME				     TYPE	 VALUE
+------------------------------------ ----------- ------------------------------
+control_files			     string	 /u01/app/oracle/oradata/ORCL/c
+						 ontrol01.ctl, /u01/app/oracle/
+						 fast_recovery_area/ORCL/contro
+						 l02.ctl
+
+
 NAME				     TYPE	 VALUE
 ------------------------------------ ----------- ------------------------------
 spfile				     string	 /u01/app/oracle/product/19.0.0
@@ -479,6 +489,16 @@ alter system set undo_tablespace=UNDOTBS2 scope=both
 SQL> alter system set undo_tablespace=UNDOTBS2 scope=spfile;
 
 System altered.
+
+SQL> show parameter control_files;
+
+NAME				     TYPE	 VALUE
+------------------------------------ ----------- ------------------------------
+control_files			     string	 /u01/app/oracle/oradata/ORCL/c
+						 ontrol01.ctl, /u01/app/oracle/
+						 fast_recovery_area/ORCL/contro
+						 l02.ctl
+
 
 
 
