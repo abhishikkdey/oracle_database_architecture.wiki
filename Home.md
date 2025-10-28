@@ -499,6 +499,30 @@ control_files			     string	 /u01/app/oracle/oradata/ORCL/c
 						 fast_recovery_area/ORCL/contro
 						 l02.ctl
 
+[oracle@localhost ~]$ cd /u02
+[oracle@localhost u02]$ ll
+total 10356
+-rw-r-----. 1 oracle oinstall 10600448 Oct 27 13:40 control03.ctl
+-rw-r--r--. 1 oracle oinstall     1094 Oct 15 08:55 initorcl.ora
+drwxrwxr-x. 2 oracle oinstall        6 Sep 16 23:14 oradata
+[oracle@localhost u02]$ pwd
+/u02
+[oracle@localhost u02]$ 
+
+SQL> alter system set control_files='/u01/app/oracle/oradata/ORCL/control01.ctl',
+  2  '/u01/app/oracle/fast_recovery_area/ORCL/control02.ctl',
+  3  '/u02/control03.ctl'      
+  4  scope=spfile;
+
+SQL> select name from v$controlfile;
+
+NAME
+--------------------------------------------------------------------------------
+/u01/app/oracle/oradata/ORCL/control01.ctl
+/u01/app/oracle/fast_recovery_area/ORCL/control02.ctl
+/u02/control03.ctl
+
+
 
 
 
