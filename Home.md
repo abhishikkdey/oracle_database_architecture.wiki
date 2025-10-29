@@ -553,6 +553,27 @@ OPW-00029: Password complexity failed for SYS user : Password must contain at le
 Enter password for SYS: 
 [oracle@localhost dbs]$ 
 
+[oracle@localhost dbs]$ . oraenv
+ORACLE_SID = [orcl] ? prod1
+The Oracle base remains unchanged with value /u01/app/oracle
+[oracle@localhost dbs]$ adrci
+
+ADRCI: Release 19.0.0.0.0 - Production on Wed Oct 29 10:30:12 2025
+
+Copyright (c) 1982, 2019, Oracle and/or its affiliates.  All rights reserved.
+
+No ADR base is set
+adrci> set base /u01/app/oracle
+adrci> show base
+ADR base is "/u01/app/oracle"
+adrci> show alert
+
+Choose the home from which to view the alert log:
+
+1: diag/rdbms/orcl/orcl
+2: diag/rdbms/prod1/prod1
+3: diag/clients/user_root/host_61728193_110
+Q: to quit
 
 
 
