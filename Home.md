@@ -542,6 +542,16 @@ NAME
 -rw-r-----. 1 oracle oinstall     2048 Oct 28 21:50 orapwabhishikkdey
 create password file manually
 
+OPW-00029: Password complexity failed for SYS user : Password must contain at least 8 characters.
+[oracle@localhost dbs]$ orapwd file=orapwabhi
+
+Enter password for SYS: 
+
+OPW-00029: Password complexity failed for SYS user : Password must contain at least 1 digit.
+[oracle@localhost dbs]$ orapwd file=orapwabhi
+
+Enter password for SYS: 
+[oracle@localhost dbs]$ 
 
 
 
